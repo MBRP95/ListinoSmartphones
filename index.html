@@ -566,18 +566,18 @@ body.client-mode #homeAccessBtn{display:none!important}
 .catalog-device-name:hover,.catalog-device-name:focus-visible{color:#ffd27a!important;text-decoration:underline;text-underline-offset:3px;outline:none}
 /* Scrollbar globale coerente con il tema */
 html{
- scrollbar-color:#8b6538 #17130f;
+ scrollbar-color:#1A1E52 #E2E4EC;
  scrollbar-width:thin;
 }
 *{
- scrollbar-color:#8b6538 #17130f;
+ scrollbar-color:#1A1E52 #E2E4EC;
  scrollbar-width:thin;
 }
 *::-webkit-scrollbar{width:10px;height:10px}
-*::-webkit-scrollbar-track{background:#17130f;border-radius:10px}
-*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#a77a43,#75502b);border:2px solid #17130f;border-radius:10px}
-*::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#d2a15e,#986a35)}
-*::-webkit-scrollbar-corner{background:#17130f}
+*::-webkit-scrollbar-track{background:#E2E4EC;border-radius:10px}
+*::-webkit-scrollbar-thumb{background:#1A1E52;border:2px solid #E2E4EC;border-radius:10px}
+*::-webkit-scrollbar-thumb:hover{background:#FFED07;border-color:#1A1E52}
+*::-webkit-scrollbar-corner{background:#E2E4EC}
 
 /* Sezioni offerte: palette scura, accenti distinti ma discreti */
 .seller-offer-section{
@@ -4179,5 +4179,22 @@ body:has(#storeView:not(.hidden)) main{max-width:min(1480px,calc(100% - 28px))}
 #clientView .client-answer.selected .answer-radio:after{background:#FFED07!important}
 #clientView .answer-arrow,
 #clientView .client-answer.selected .answer-arrow{color:#1A1E52!important}
+#adminView .account-list-table tbody tr,
+#adminView .account-list-table tbody td,
+#adminView .account-list-table tbody tr:hover,
+#adminView .account-list-table tbody tr:hover td,
+#adminView .account-list-table tbody tr:focus-within,
+#adminView .account-list-table tbody tr:focus-within td{
+ background:#fff!important;
+ color:#1A1E52!important;
+}
+#adminView .account-list-table tbody tr:hover td,
+#adminView .account-list-table tbody tr:focus-within td{background:#F7F8FC!important}
+#adminView .account-list-table code,
+#adminView .account-list-table tbody tr:hover code,
+#adminView .account-list-table tbody tr:focus-within code{
+ color:#1A1E52!important;
+ background:transparent!important;
+}
 </style>
 </body></html>
