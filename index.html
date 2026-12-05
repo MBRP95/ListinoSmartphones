@@ -3976,7 +3976,9 @@ body:has(#sellerAuthView:not(.hidden)) main{max-width:min(1480px,calc(100% - 28p
  box-shadow:0 12px 0 #FFED07;
 }
 #storeView>.hero,#adminView>.hero{border-bottom:6px solid #FFED07!important}
-#sellerAuthView{overflow:hidden;padding-top:0!important}
+body:has(#sellerAuthView:not(.hidden))>header{display:none!important}
+body:has(#sellerAuthView:not(.hidden)) main{margin-top:18px!important}
+#sellerAuthView{overflow:hidden;padding-top:0!important;min-height:calc(100vh - 52px)!important}
 #sellerAuthView>.hero{
  background:#FFED07!important;
  border-bottom:8px solid #1A1E52!important;
