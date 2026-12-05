@@ -1,7 +1,7 @@
 <!-- Device Proposer: dati caricati da devices.json e stock.json nella stessa directory. -->
 <!doctype html>
 <html lang="it"><head>
-<link rel="icon" type="image/svg+xml" href="./favicon-device.svg?v=2"><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="device-proposer-build" content="2026-11-06-financing-monthly-payment-derived-from-total">
+<link rel="icon" type="image/svg+xml" href="./favicon-device.svg?v=3"><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="device-proposer-build" content="2026-11-06-financing-monthly-payment-derived-from-total">
 <title>Device Proposer</title>
 <style>
 :root{--ink:#172033;--muted:#667085;--line:#e5e9f0;--bg:#f4f6fa;--blue:#2457d6;--green:#087b57;--amber:#8a5b08}
@@ -3963,8 +3963,10 @@ function renderShopQr(){
 }
 </style>
 <style id="fastweb-store">
-body:has(#storeView:not(.hidden)) main{max-width:min(1480px,calc(100% - 28px))}
-#storeView{
+body:has(#storeView:not(.hidden)) main,
+body:has(#adminView:not(.hidden)) main,
+body:has(#homeView:not(.hidden)) main{max-width:min(1480px,calc(100% - 28px))}
+#storeView,#adminView{
  min-height:calc(100vh - 132px);
  background:#fff!important;
  border:2px solid #1A1E52!important;
@@ -3972,7 +3974,12 @@ body:has(#storeView:not(.hidden)) main{max-width:min(1480px,calc(100% - 28px))}
  padding:6px 20px 20px;
  box-shadow:0 12px 0 #FFED07;
 }
-#storeView>.hero{border-bottom:6px solid #FFED07!important}
+#storeView>.hero,#adminView>.hero{border-bottom:6px solid #FFED07!important}
+#adminView .panel{border:1px solid #E2E4EC!important;background:#fff!important}
+.home-intro{
+ border:2px solid #1A1E52!important;
+ box-shadow:0 12px 0 #FFED07!important;
+}
 #storeView .panel{border:1px solid #E2E4EC!important;background:#fff!important}
 #storeView #catalogRows .catalog-device-name,
 #storeView .tablewrap tbody button.catalog-device-name,
