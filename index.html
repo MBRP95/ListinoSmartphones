@@ -3965,8 +3965,9 @@ function renderShopQr(){
 <style id="fastweb-store">
 body:has(#storeView:not(.hidden)) main,
 body:has(#adminView:not(.hidden)) main,
-body:has(#homeView:not(.hidden)) main{max-width:min(1480px,calc(100% - 28px))}
-#storeView,#adminView{
+body:has(#homeView:not(.hidden)) main,
+body:has(#sellerAuthView:not(.hidden)) main{max-width:min(1480px,calc(100% - 28px))}
+#storeView,#adminView,#sellerAuthView{
  min-height:calc(100vh - 132px);
  background:#fff!important;
  border:2px solid #1A1E52!important;
@@ -3974,7 +3975,8 @@ body:has(#homeView:not(.hidden)) main{max-width:min(1480px,calc(100% - 28px))}
  padding:6px 20px 20px;
  box-shadow:0 12px 0 #FFED07;
 }
-#storeView>.hero,#adminView>.hero{border-bottom:6px solid #FFED07!important}
+#storeView>.hero,#adminView>.hero,#sellerAuthView>.hero{border-bottom:6px solid #FFED07!important}
+#sellerAuthView>.panel{border:1px solid #E2E4EC!important;background:#fff!important}
 #adminView .panel{border:1px solid #E2E4EC!important;background:#fff!important}
 .home-intro{
  border:2px solid #1A1E52!important;
