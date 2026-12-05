@@ -798,7 +798,7 @@ nav button{color:#FFED07}
 <div class="actions"><button class="secondary" type="button" onclick="goHome()">Indietro</button><button class="primary" type="button" id="sellerLoginBtn" onclick="verifySellerPassword()">Accedi</button></div>
 </div></section>
 
-<section id="homeView" class="home-dashboard hidden">
+<section id="homeView" class="home-dashboard">
 <div class="home-intro">
  <div class="home-copy"><div class="eyebrow">SMARTPHONE · CONSULENZA · GESTIONE</div><h1>La scelta giusta<br>parte da qui.</h1><p class="sub">Uno spazio unico per guidare il cliente verso il dispositivo più adatto e gestire catalogo, prezzi e disponibilità del punto vendita.</p><span class="home-status"><i></i> Piattaforma operativa</span></div>
  <div class="home-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-phone"><span></span><b></b><i></i></div></div>
@@ -3961,5 +3961,223 @@ function renderShopQr(){
   white-space:nowrap!important;overflow:visible!important;word-break:normal!important;
  }
 }
+</style>
+<style id="fastweb-store">
+body:has(#storeView:not(.hidden)) main{max-width:min(1480px,calc(100% - 28px))}
+#storeView{
+ min-height:calc(100vh - 132px);
+ background:#fff!important;
+ border:2px solid #1A1E52!important;
+ border-radius:18px;
+ padding:6px 20px 20px;
+ box-shadow:0 12px 0 #FFED07;
+}
+#storeView>.hero{border-bottom:6px solid #FFED07!important}
+#storeView .panel{border:1px solid #E2E4EC!important;background:#fff!important}
+#storeView #catalogRows .catalog-device-name,
+#storeView .tablewrap tbody button.catalog-device-name,
+#storeView .tablewrap tbody tr:hover .catalog-device-name,
+#storeView .tablewrap tbody tr:focus-within .catalog-device-name,
+#storeView .tablewrap tbody tr:hover button.catalog-device-name,
+#adminView .tablewrap tbody button.catalog-device-name,
+#adminView .tablewrap tbody tr:hover button.catalog-device-name{
+ color:#1A1E52!important;
+ background:transparent!important;
+}
+#storeView .tablewrap .rowbtn,
+#storeView .tablewrap tbody tr:hover .rowbtn,
+#storeView .tablewrap tbody tr:focus-within .rowbtn,
+#storeView .tablewrap tbody tr:hover button.rowbtn,
+#storeView .tablewrap tbody tr:focus-within button.rowbtn{
+ background:#fff!important;
+ color:#1A1E52!important;
+ border:1px solid #C5C8D4!important;
+}
+#storeView .tablewrap tbody tr:hover,
+#storeView .tablewrap tbody tr:hover td,
+#storeView .tablewrap tbody tr:focus-within,
+#storeView .tablewrap tbody tr:focus-within td{
+ background:#F7F8FC!important;
+ color:#0A1028!important;
+}
+#detailPanel,#detailBox,#storeView #detailPanel,#storeView #detailBox{
+ background:#fff!important;
+ color:#0A1028!important;
+ border-color:#E2E4EC!important;
+ box-shadow:none!important;
+}
+#detailPanel h2,#detailBox h3,#detailBox h4,#detailBox .muted,#detailBox .section-title{color:#1A1E52!important}
+#detailBox .chip,#detailBox .chips .chip{
+ background:#FFED07!important;
+ color:#1A1E52!important;
+ border:1px solid #E6D200!important;
+}
+#storeView .seller-offer-section,
+#storeView .seller-offer-section.standard,
+#storeView .seller-offer-section.convergence,
+#storeView .seller-offer-group,
+#storeView .seller-offer-groups .seller-offer-group{
+ background:#fff!important;
+ background-image:none!important;
+ color:#0A1028!important;
+ border:1px solid #E2E4EC!important;
+ border-left:6px solid #FFED07!important;
+ box-shadow:none!important;
+}
+#storeView .seller-offer-section h4,
+#storeView .seller-offer-section.standard h4,
+#storeView .seller-offer-section.convergence h4,
+#storeView .seller-offer-group>strong,
+#storeView .seller-offer-group h3,
+#storeView .seller-offer-group h4{color:#1A1E52!important}
+#storeView .seller-offer-option,
+#storeView .seller-offer-section .seller-offer-option,
+#storeView .seller-offer-groups .seller-offer-option,
+#storeView .seller-offer-section.convergence .seller-offer-option{
+ background:#fff!important;
+ color:#0A1028!important;
+ border:1px solid #E2E4EC!important;
+}
+#storeView .seller-offer-option b,
+#storeView .seller-offer-option span,
+#storeView .seller-offer-groups .seller-offer-group *,
+#storeView .seller-offer-groups .seller-offer-option *,
+#storeView .seller-offer-groups .seller-offer-option small,
+#storeView .seller-monthly,
+#storeView .seller-offer-groups .seller-monthly{color:#1A1E52!important}
+#storeView .seller-offer-option small,
+#storeView .seller-offer-section .seller-offer-option small{color:#5C6178!important}
+#storeView .seller-offer-option button.primary,
+#storeView .seller-offer-option .primary{
+ background:#FFED07!important;
+ background-image:none!important;
+ color:#1A1E52!important;
+ border:1px solid #E6D200!important;
+ box-shadow:none!important;
+}
+#storeView .promo-choice,
+#storeView .device.choice.promo-choice,
+#storeView .offer-step .device.choice.promo-choice,
+#storeView .offer-rate-options .device.choice.offer-choice,
+#storeView #sellerOfferChoices .device.choice.offer-choice{
+ background:#fff!important;
+ background-image:none!important;
+ color:#0A1028!important;
+ border:1px solid #E2E4EC!important;
+ border-top:6px solid #FFED07!important;
+ box-shadow:none!important;
+}
+#storeView .promo-choice *,
+#storeView .promo-choice b,
+#storeView .promo-choice strong,
+#storeView .promo-choice small,
+#storeView .offer-step .device.choice.promo-choice *,
+#storeView .offer-step .device.choice.promo-choice small,
+#storeView .offer-step .device.choice.promo-choice .promo-device-price,
+#storeView .offer-rate-options .device.choice.offer-choice *,
+#storeView .offer-rate-options .offer-choice,
+#storeView .offer-rate-options .offer-choice b,
+#storeView .offer-rate-options .offer-choice strong,
+#storeView .offer-rate-options .offer-choice small{
+ color:#1A1E52!important;
+ background:transparent!important;
+ border-color:transparent!important;
+}
+#storeView .offer-kicker,
+#storeView .promo-choice .offer-kicker,
+#storeView .offer-step .device.choice.promo-choice .offer-kicker,
+#storeView .offer-rate-options .device.choice.offer-choice .offer-kicker{
+ display:inline-block!important;
+ background:#FFED07!important;
+ color:#1A1E52!important;
+ border:0!important;
+ border-radius:999px!important;
+ padding:3px 8px!important;
+}
+#storeView .promo-rate-head .secondary,
+#storeView #changePromo{
+ background:#fff!important;
+ color:#1A1E52!important;
+ border:1px solid #1A1E52!important;
+}
+#storeView .offer-step .device.choice.promo-choice:hover,
+#storeView .offer-rate-options .device.choice.offer-choice:hover,
+#storeView #sellerOfferChoices .device.choice.offer-choice:hover{
+ border-color:#1A1E52!important;
+ box-shadow:inset 4px 0 0 #FFED07!important;
+}
+#clientView .spec-item,
+#clientView .spec-item:hover{
+ background:#fff!important;
+ background-image:none!important;
+ border:1px solid #E2E4EC!important;
+ border-top:4px solid #FFED07!important;
+ box-shadow:none!important;
+ color:#0A1028!important;
+}
+#clientView .spec-item span{color:#5C6178!important}
+#clientView .spec-item strong{color:#1A1E52!important}
+#clientView .chips .chip,
+#clientView #resultSummary .chip{
+ background:#FFED07!important;
+ color:#1A1E52!important;
+ border:1px solid #E6D200!important;
+}
+#clientView .client-match-bar{background:#E2E4EC!important}
+#clientView .client-match-bar i{background:#FFED07!important}
+#clientView .client-reasons span{
+ background:#FFED07!important;
+ color:#1A1E52!important;
+ border:1px solid #E6D200!important;
+}
+#clientView .client-reasons span.client-unmet{
+ background:#fff!important;
+ color:#9B2335!important;
+ border:1px solid #E7B4BC!important;
+}
+#clientView .offer-summary,
+#clientView #offerSummary{
+ background:#fff!important;
+ color:#1A1E52!important;
+ border:1px solid #E2E4EC!important;
+ border-left:6px solid #FFED07!important;
+ box-shadow:none!important;
+}
+#clientView .offer-summary *,
+#clientView #offerSummary *{color:#1A1E52!important}
+#clientView .offer-choice,
+#clientView .device.choice.offer-choice,
+#clientView .offer-choice.selected{
+ background:#fff!important;
+ color:#1A1E52!important;
+ border:1px solid #E2E4EC!important;
+}
+#clientView .offer-choice.selected{border-color:#1A1E52!important;box-shadow:inset 4px 0 0 #FFED07!important}
+#clientView .offer-choice b,
+#clientView .offer-choice strong{color:#1A1E52!important;background:transparent!important}
+#clientView .offer-choice small{color:#5C6178!important;background:transparent!important}
+#clientView .offer-kicker{
+ display:inline-block!important;
+ width:auto!important;
+ background:#FFED07!important;
+ color:#1A1E52!important;
+ border:0!important;
+ border-radius:999px!important;
+ padding:3px 8px!important;
+}
+#clientView .device.product-card,
+#clientView .product-card{
+ background:#fff!important;
+ color:#0A1028!important;
+ border:1px solid #E2E4EC!important;
+}
+#clientView .price,
+#clientView .client-match b,
+#clientView .card-cta{color:#1A1E52!important}
+#clientView .answer-radio{border-color:#C5C8D4!important}
+#clientView .client-answer.selected .answer-radio{border-color:#1A1E52!important}
+#clientView .client-answer.selected .answer-radio:after{background:#FFED07!important}
+#clientView .answer-arrow,
+#clientView .client-answer.selected .answer-arrow{color:#1A1E52!important}
 </style>
 </body></html>
