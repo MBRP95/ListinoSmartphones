@@ -819,7 +819,7 @@ nav button{color:#FFED07}
 <div class="panel" style="max-width:560px"><div class="field"><label for="sellerShopSelect">Negozio</label><select id="sellerShopSelect"></select></div><div id="sellerShopMsg" class="muted"></div><div class="actions"><button class="secondary" onclick="goHome()">Esci</button><button class="primary" onclick="confirmSellerShop()">Entra nel gestionale</button></div></div>
 </section>
 <section id="adminView" class="hidden"><div class="hero"><div class="eyebrow">Area amministratore</div><h1>Gestisci catalogo e abilitazioni.</h1></div><div class="actions" style="justify-content:flex-start;margin:0 0 16px"><button class="primary" id="adminCatalogTab" onclick="switchAdminTab('catalog')">Catalogo e abilitazioni</button><button class="secondary" id="adminUsersTab" onclick="switchAdminTab('users')">Gestione utenze</button><button class="secondary" id="adminManualTab" type="button" onclick="switchAdminTab('manual')">Manuale</button></div>
-<div class="actions" id="adminExportRow" style="justify-content:flex-start;margin:0 0 16px"><button type="button" class="secondary" id="exportPriceListsBtn" onclick="exportPriceListsPdf()">📄 Esporta listini (PDF)</button><span id="priceListsExportMsg" class="muted" role="status"></span></div><div id="adminManualSection" class="hidden"><div class="panel manual-panel"><div class="eyebrow">Guida operativa</div><h2>Manuale ListiniSmartphones</h2><p class="hint">La guida per cliente, negozio e amministratore. Dall’indice si salta alla pagina della funzione.</p><div class="actions" style="justify-content:flex-start"><button type="button" class="secondary" onclick="window.open('./Manuale_ListiniSmartphones.pdf','_blank','noopener')">Apri il PDF</button></div><iframe id="adminManualFrame" class="manual-frame" title="Manuale ListiniSmartphones"></iframe></div></div><div id="adminUsersSection" class="hidden"><div class="panel" id="individualUsersPanel"><h2>Account negozi e utenze</h2><div class="panel" style="margin:14px 0"><h3>Nuovo negozio</h3><div class="grid"><div class="field"><label for="newShopCode">Codice negozio</label><input id="newShopCode" maxlength="5" placeholder="Es. MB021" autocomplete="off"></div><div class="field"><label for="newShopName">Nome negozio</label><input id="newShopName" maxlength="100" placeholder="Es. Modena Centro"></div></div><div class="actions"><button type="button" class="secondary" id="createShopBtn" onclick="createNewShop()">Crea negozio</button></div><div id="newShopMsg" class="muted" role="status"></div><div id="newAccountCredentials" class="notice hidden" role="status" style="margin-top:12px"></div></div><div class="panel" style="margin:14px 0"><h3>Nuovo profilo amministratore</h3><p class="hint">Gli account dei negozi vengono creati automaticamente insieme al negozio. Qui puoi creare soltanto un altro amministratore.</p><div class="field"><label for="newSellerUsername">Username amministratore</label><input id="newSellerUsername" autocomplete="off" placeholder="Es. admin.modena" maxlength="40"></div><div class="actions"><button class="primary" id="createSellerBtn" onclick="createIndividualSeller()">Crea profilo admin</button><button class="secondary" onclick="loadIndividualSellers()">Aggiorna elenco</button></div></div><div id="individualUsersMsg" class="muted" role="status" style="margin-top:10px"></div><div id="individualUsersList" class="tablewrap" style="margin-top:14px"></div></div></div><div id="adminCatalogSection"><details class="panel excel-import-menu"><summary><span>Carica tramite Excel</span><span class="excel-import-arrow" aria-hidden="true">⌄</span></summary><div class="excel-import-content"><p class="hint">Carica l’esportazione Excel del gestionale. Il sistema usa Codice Prodotto, Descrizione e Negozio per determinare quali dispositivi rendere visibili in ciascun punto vendita. Le quantità di magazzino non vengono importate. I negozi rilevati saranno selezionati automaticamente; puoi scegliere su quali applicare la sincronizzazione.</p><div class="toolbar"><div class="field"><label>File Excel (.xlsx / .xls)</label><input id="globalStockFile" type="file" accept=".xlsx,.xls"></div><button class="primary" onclick="importGlobalStock()">Analizza Excel</button></div><div id="globalStockMsg" class="muted" style="margin-top:10px"></div><div id="shopSyncPreview" class="hidden" style="margin-top:16px"></div></div></details><div class="panel" id="deviceManagementPanel"><div class="toolbar" style="justify-content:space-between;align-items:center"><div><h2>Gestione dispositivo</h2><p class="hint">Cerca e seleziona una variante: qui puoi gestire insieme scheda tecnica e promozioni.</p></div><button type="button" class="primary" onclick="toggleNewDeviceForm()">＋ Aggiungi nuovo device</button></div><div id="newDeviceForm" class="notice hidden" style="margin:14px 0"><h3 style="margin-top:0">Nuovo dispositivo nel listino</h3><p class="hint">La fascia viene definita qui una sola volta per il modello e sarà condivisa da tutte le varianti. Colore, RAM e memoria si aggiungono successivamente.</p><div class="grid"><div class="field"><label for="newDeviceName">Nome modello</label><input id="newDeviceName" placeholder="Es. Samsung Galaxy A57 5G" maxlength="180"></div><div class="field"><label for="newDeviceBand">Fascia del modello</label><select id="newDeviceBand" required><option value="">Seleziona la fascia</option></select></div></div><div class="actions"><button type="button" class="secondary" onclick="toggleNewDeviceForm(false)">Annulla</button><button type="button" class="primary" id="saveNewDeviceBtn" onclick="createCatalogDevice()">Aggiungi al listino</button></div><div id="newDeviceMsg" class="muted" role="status"></div></div><div id="renameDevicePanel" class="notice hidden" style="margin:14px 0"><h3 style="margin-top:0">Rinomina dispositivo</h3><p class="hint">Modifica il nome mostrato del modello. Tutte le varianti collegate aggiornano il prefisso del nome e restano associate agli stessi negozi.</p><div class="field"><label for="renameDeviceName">Nome dispositivo</label><input id="renameDeviceName" maxlength="180" placeholder="Es. Samsung Galaxy A57 5G"></div><div class="actions"><button type="button" class="secondary" onclick="toggleRenameDevicePanel(false)">Annulla</button><button type="button" class="primary" id="saveRenameDeviceBtn" onclick="saveDeviceRename()">Salva nuovo nome</button></div><div id="renameDeviceMsg" class="muted" role="status"></div></div><div id="addVariantPanel" class="notice hidden" style="margin:14px 0"><h3 style="margin-top:0">Aggiungi variante</h3><p class="hint">Modello selezionato: <strong id="variantBaseModelLabel"></strong>. Il nome della variante verrà composto automaticamente usando il modello e i dati inseriti.</p><div class="grid"><div class="field"><label for="variantColor">Nome variante / colore</label><input id="variantColor" placeholder="Es. Nero, Blu, Titanium"></div><div class="field"><label for="variantRam">RAM (GB, facoltativa)</label><input id="variantRam" type="number" min="1" max="64" placeholder="Es. 8"></div><div class="field"><label for="variantStorage">Memoria (facoltativa)</label><div style="display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px"><input id="variantStorage" type="number" min="1" max="9999" step="1" placeholder="Es. 256"><select id="variantStorageUnit" aria-label="Unità memoria"><option value="GB">GB</option><option value="TB">TB</option></select></div></div></div><div class="actions"><button type="button" class="secondary" onclick="toggleAddVariantPanel(false)">Annulla</button><button type="button" class="primary" id="saveVariantBtn" onclick="saveSelectedModelVariant()">Aggiungi variante</button></div><div id="variantMsg" class="muted" role="status"></div></div><div class="grid"><div class="field"><label for="adminDeviceSearch">Cerca dispositivo</label><input id="adminDeviceSearch" type="search" placeholder="Scrivi marca, modello, RAM, memoria..." oninput="filterAdminDevices()"></div><div class="field"><label for="adminDeviceSelect">Dispositivo selezionato</label><select id="adminDeviceSelect" onchange="selectAdminDevice()"></select><button type="button" class="secondary" style="margin-top:8px;width:100%" onclick="openAddVariantPanel()">+ Aggiungi variante</button><button type="button" class="secondary" style="margin-top:8px;width:100%" onclick="openSelectedDeviceShopAccess()">Negozi abilitati</button><button type="button" class="secondary" style="margin-top:8px;width:100%" id="renameDeviceBtn" onclick="openRenameDevicePanel()">Rinomina dispositivo</button><div id="deviceShopAccessButtonMsg" class="muted" role="status" style="margin-top:6px"></div></div></div><select id="editDevice" onchange="loadEditor()" hidden aria-hidden="true" tabindex="-1"></select><p class="hint">Seleziona un modello per visualizzare tutte le sue varianti e i relativi colori. Le caratteristiche comuni vengono salvate una volta per modello; RAM e memoria restano proprietà della singola variante.</p>
+<div class="actions" id="adminExportRow" style="justify-content:flex-start;margin:0 0 16px"><button type="button" class="secondary" id="exportPriceListsBtn" onclick="exportPriceListsPdf()">📄 Esporta listini (PDF)</button><span id="priceListsExportMsg" class="muted" role="status"></span></div><div id="adminManualSection" class="hidden"><div id="adminManualRoot"></div></div><div id="adminUsersSection" class="hidden"><div class="panel" id="individualUsersPanel"><h2>Account negozi e utenze</h2><div class="panel" style="margin:14px 0"><h3>Nuovo negozio</h3><div class="grid"><div class="field"><label for="newShopCode">Codice negozio</label><input id="newShopCode" maxlength="5" placeholder="Es. MB021" autocomplete="off"></div><div class="field"><label for="newShopName">Nome negozio</label><input id="newShopName" maxlength="100" placeholder="Es. Modena Centro"></div></div><div class="actions"><button type="button" class="secondary" id="createShopBtn" onclick="createNewShop()">Crea negozio</button></div><div id="newShopMsg" class="muted" role="status"></div><div id="newAccountCredentials" class="notice hidden" role="status" style="margin-top:12px"></div></div><div class="panel" style="margin:14px 0"><h3>Nuovo profilo amministratore</h3><p class="hint">Gli account dei negozi vengono creati automaticamente insieme al negozio. Qui puoi creare soltanto un altro amministratore.</p><div class="field"><label for="newSellerUsername">Username amministratore</label><input id="newSellerUsername" autocomplete="off" placeholder="Es. admin.modena" maxlength="40"></div><div class="actions"><button class="primary" id="createSellerBtn" onclick="createIndividualSeller()">Crea profilo admin</button><button class="secondary" onclick="loadIndividualSellers()">Aggiorna elenco</button></div></div><div id="individualUsersMsg" class="muted" role="status" style="margin-top:10px"></div><div id="individualUsersList" class="tablewrap" style="margin-top:14px"></div></div></div><div id="adminCatalogSection"><details class="panel excel-import-menu"><summary><span>Carica tramite Excel</span><span class="excel-import-arrow" aria-hidden="true">⌄</span></summary><div class="excel-import-content"><p class="hint">Carica l’esportazione Excel del gestionale. Il sistema usa Codice Prodotto, Descrizione e Negozio per determinare quali dispositivi rendere visibili in ciascun punto vendita. Le quantità di magazzino non vengono importate. I negozi rilevati saranno selezionati automaticamente; puoi scegliere su quali applicare la sincronizzazione.</p><div class="toolbar"><div class="field"><label>File Excel (.xlsx / .xls)</label><input id="globalStockFile" type="file" accept=".xlsx,.xls"></div><button class="primary" onclick="importGlobalStock()">Analizza Excel</button></div><div id="globalStockMsg" class="muted" style="margin-top:10px"></div><div id="shopSyncPreview" class="hidden" style="margin-top:16px"></div></div></details><div class="panel" id="deviceManagementPanel"><div class="toolbar" style="justify-content:space-between;align-items:center"><div><h2>Gestione dispositivo</h2><p class="hint">Cerca e seleziona una variante: qui puoi gestire insieme scheda tecnica e promozioni.</p></div><button type="button" class="primary" onclick="toggleNewDeviceForm()">＋ Aggiungi nuovo device</button></div><div id="newDeviceForm" class="notice hidden" style="margin:14px 0"><h3 style="margin-top:0">Nuovo dispositivo nel listino</h3><p class="hint">La fascia viene definita qui una sola volta per il modello e sarà condivisa da tutte le varianti. Colore, RAM e memoria si aggiungono successivamente.</p><div class="grid"><div class="field"><label for="newDeviceName">Nome modello</label><input id="newDeviceName" placeholder="Es. Samsung Galaxy A57 5G" maxlength="180"></div><div class="field"><label for="newDeviceBand">Fascia del modello</label><select id="newDeviceBand" required><option value="">Seleziona la fascia</option></select></div></div><div class="actions"><button type="button" class="secondary" onclick="toggleNewDeviceForm(false)">Annulla</button><button type="button" class="primary" id="saveNewDeviceBtn" onclick="createCatalogDevice()">Aggiungi al listino</button></div><div id="newDeviceMsg" class="muted" role="status"></div></div><div id="renameDevicePanel" class="notice hidden" style="margin:14px 0"><h3 style="margin-top:0">Rinomina dispositivo</h3><p class="hint">Modifica il nome mostrato del modello. Tutte le varianti collegate aggiornano il prefisso del nome e restano associate agli stessi negozi.</p><div class="field"><label for="renameDeviceName">Nome dispositivo</label><input id="renameDeviceName" maxlength="180" placeholder="Es. Samsung Galaxy A57 5G"></div><div class="actions"><button type="button" class="secondary" onclick="toggleRenameDevicePanel(false)">Annulla</button><button type="button" class="primary" id="saveRenameDeviceBtn" onclick="saveDeviceRename()">Salva nuovo nome</button></div><div id="renameDeviceMsg" class="muted" role="status"></div></div><div id="addVariantPanel" class="notice hidden" style="margin:14px 0"><h3 style="margin-top:0">Aggiungi variante</h3><p class="hint">Modello selezionato: <strong id="variantBaseModelLabel"></strong>. Il nome della variante verrà composto automaticamente usando il modello e i dati inseriti.</p><div class="grid"><div class="field"><label for="variantColor">Nome variante / colore</label><input id="variantColor" placeholder="Es. Nero, Blu, Titanium"></div><div class="field"><label for="variantRam">RAM (GB, facoltativa)</label><input id="variantRam" type="number" min="1" max="64" placeholder="Es. 8"></div><div class="field"><label for="variantStorage">Memoria (facoltativa)</label><div style="display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px"><input id="variantStorage" type="number" min="1" max="9999" step="1" placeholder="Es. 256"><select id="variantStorageUnit" aria-label="Unità memoria"><option value="GB">GB</option><option value="TB">TB</option></select></div></div></div><div class="actions"><button type="button" class="secondary" onclick="toggleAddVariantPanel(false)">Annulla</button><button type="button" class="primary" id="saveVariantBtn" onclick="saveSelectedModelVariant()">Aggiungi variante</button></div><div id="variantMsg" class="muted" role="status"></div></div><div class="grid"><div class="field"><label for="adminDeviceSearch">Cerca dispositivo</label><input id="adminDeviceSearch" type="search" placeholder="Scrivi marca, modello, RAM, memoria..." oninput="filterAdminDevices()"></div><div class="field"><label for="adminDeviceSelect">Dispositivo selezionato</label><select id="adminDeviceSelect" onchange="selectAdminDevice()"></select><button type="button" class="secondary" style="margin-top:8px;width:100%" onclick="openAddVariantPanel()">+ Aggiungi variante</button><button type="button" class="secondary" style="margin-top:8px;width:100%" onclick="openSelectedDeviceShopAccess()">Negozi abilitati</button><button type="button" class="secondary" style="margin-top:8px;width:100%" id="renameDeviceBtn" onclick="openRenameDevicePanel()">Rinomina dispositivo</button><div id="deviceShopAccessButtonMsg" class="muted" role="status" style="margin-top:6px"></div></div></div><select id="editDevice" onchange="loadEditor()" hidden aria-hidden="true" tabindex="-1"></select><p class="hint">Seleziona un modello per visualizzare tutte le sue varianti e i relativi colori. Le caratteristiche comuni vengono salvate una volta per modello; RAM e memoria restano proprietà della singola variante.</p>
 <div class="toolbar" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Varianti</h3><div class="actions" style="margin:0;gap:8px;flex-wrap:wrap"><button type="button" class="secondary" id="renameSelectedDeviceToolbarBtn" onclick="openRenameDevicePanel()">Rinomina dispositivo</button><button type="button" class="secondary" style="border-color:#a33;color:#f2aaaa" onclick="deleteAllModelVariants()">🗑 Cancella device</button></div></div><div class="tablewrap"><table><thead><tr><th>Variante</th><th>RAM</th><th>Memoria</th><th>Azioni</th></tr></thead><tbody id="variantRows"></tbody></table></div>
 <h3 style="margin-top:18px">Specifiche condivise</h3><div class="grid">
 <div class="field"><label>RAM comune (GB)</label><input id="fSharedRam" placeholder="Es. 8"></div><div class="field"><label>Tecnologia display</label><input id="fDisplayTech" placeholder="AMOLED, OLED, LCD"></div>
@@ -892,7 +892,7 @@ nav button{color:#FFED07}
  </details>
 </div>
 </div>
-<div id="sellerManualSection" class="hidden"><div class="panel manual-panel"><div class="eyebrow">Guida operativa</div><h2>Manuale ListiniSmartphones</h2><p class="hint">La guida per cliente, negozio e amministratore. Dall’indice si salta alla pagina della funzione.</p><div class="actions" style="justify-content:flex-start"><button type="button" class="secondary" onclick="window.open('./Manuale_ListiniSmartphones.pdf','_blank','noopener')">Apri il PDF</button></div><iframe id="sellerManualFrame" class="manual-frame" title="Manuale ListiniSmartphones"></iframe></div></div>
+<div id="sellerManualSection" class="hidden"><div id="sellerManualRoot"></div></div>
 <div id="sellerCatalogSection" class="hidden">
 
 
@@ -950,6 +950,7 @@ window.firebaseApi = { auth, db, firebaseConfig, initializeApp, getApp, getAuth,
 window.firebaseReady = true;
 window.dispatchEvent(new Event("firebase-ready"));
 </script>
+<script src="./manual/guide.js"></script>
 <script>
 let catalog=[];
 let clientConvergenceStatus='';
@@ -1475,9 +1476,9 @@ async function publishCatalogToFirestore(){
  finally{btn.disabled=false}
 }
 
-function showManual(frameId){
- const frame=document.getElementById(frameId);
- if(frame&&!frame.getAttribute('src'))frame.src='./Manuale_ListiniSmartphones.pdf';
+function showManual(rootId,role){
+ const root=document.getElementById(rootId);
+ if(root&&typeof mountManual==='function')mountManual(root,role);
 }
 function switchSellerTab(tab){
  const sections={catalog:'sellerCatalogSection',qr:'sellerQrSection',profile:'sellerProfileSection',manual:'sellerManualSection'};
@@ -1485,7 +1486,7 @@ function switchSellerTab(tab){
  Object.entries(sections).forEach(([key,id])=>document.getElementById(id)?.classList.toggle('hidden',key!==tab));
  Object.entries(tabs).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.className=key===tab?'primary':'secondary'});
  if(tab==='qr'&&typeof refreshShopQrTarget==='function')refreshShopQrTarget();
- if(tab==='manual')showManual('sellerManualFrame');
+ if(tab==='manual')showManual('sellerManualRoot','store');
 }
 
 function switchAdminTab(tab){
@@ -1499,7 +1500,7 @@ function switchAdminTab(tab){
  const manualTab=document.getElementById('adminManualTab');
  if(manualTab)manualTab.className=manual?'primary':'secondary';
  if(users)loadIndividualSellers();
- if(manual)showManual('adminManualFrame');
+ if(manual)showManual('adminManualRoot','admin');
 }
 
 const ADMIN_WORKER_URL='https://device-proposer-admin.mariab-ragucci.workers.dev';
@@ -4012,7 +4013,6 @@ body:has(#sellerAuthView:not(.hidden)) main{margin-top:18px!important}
 }
 #sellerAuthView>.hero .sub{max-width:none!important;opacity:.78}
 #sellerAuthView>.panel{border:1px solid #E2E4EC!important;background:#fff!important}
-.manual-frame{display:block;width:100%;height:min(78vh,920px);margin-top:14px;border:1px solid #E2E4EC;border-radius:12px;background:#fff}
 #adminView .panel{border:1px solid #E2E4EC!important;background:#fff!important}
 .home-intro{
  border:2px solid #1A1E52!important;
@@ -4240,6 +4240,87 @@ body:has(#sellerAuthView:not(.hidden)) main{margin-top:18px!important}
 #adminView .account-list-table tbody tr:focus-within code{
  color:#1A1E52!important;
  background:transparent!important;
+}
+.op-guide{background:#fff!important;color:#0A1028!important;border:1px solid #E2E4EC!important;border-radius:16px!important;overflow:hidden}
+.op-guide *{box-sizing:border-box}
+.op-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px 14px;background:#FFED07!important;border-bottom:8px solid #1A1E52}
+.op-top .op-kicker{margin:0 0 2px;color:#1A1E52!important;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.op-top-title{margin:0;color:#1A1E52!important;font-size:22px;font-weight:800;letter-spacing:-.3px}
+.op-guide a.op-pdf{display:inline-flex;align-items:center;flex:0 0 auto;min-height:40px;padding:8px 14px;border-radius:999px;background:#1A1E52!important;color:#FFED07!important;font-weight:800;text-decoration:none;border:1px solid #1A1E52}
+.op-body{display:grid;grid-template-columns:248px minmax(0,1fr);gap:16px;padding:16px;background:#F4F5F8!important}
+.op-guide nav.op-nav{position:sticky;top:8px;align-self:start;display:flex!important;flex-direction:column!important;gap:0!important;max-height:calc(100vh - 96px);overflow:auto;background:#fff!important;border:1px solid #E2E4EC!important;border-radius:14px;padding:12px}
+.op-guide .op-nav button{flex:0 0 auto!important}
+.op-guide input.op-search{width:100%;min-height:40px;margin:0 0 10px;padding:8px 10px;border:1px solid #C5C8D4!important;border-radius:10px;background:#fff!important;color:#0A1028!important;font-weight:500}
+.op-guide .op-nav button{display:block;width:100%;margin:0;padding:8px 10px;border:0!important;border-radius:8px!important;background:transparent!important;color:#1A1E52!important;text-align:left;font-size:13.5px;font-weight:650;line-height:1.3;min-height:0!important;box-shadow:none!important}
+.op-guide .op-nav button.is-on{background:#FFED07!important;color:#1A1E52!important}
+.op-guide .op-nav-section{margin:12px 4px 4px;color:#5C6178!important;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.op-guide .op-nav-home{font-weight:800!important}
+.op-empty{margin:8px 4px;color:#5C6178!important;font-size:13px}
+.op-article{background:#fff!important;border:1px solid #E2E4EC!important;border-radius:14px;padding:18px 18px 14px;scroll-margin-top:76px}
+.op-article .op-kicker{margin:0 0 6px;color:#5C6178!important;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.op-article h2{margin:0 0 8px;color:#1A1E52!important;font-size:clamp(26px,3vw,34px);line-height:1.12}
+.op-lead{margin:0 0 16px;max-width:68ch;color:#5C6178!important;font-size:16px}
+.op-role{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:14px;background:#F4F5F8!important;border:1px solid #E2E4EC;border-left:6px solid #FFED07;border-radius:12px}
+.op-role p{margin:0;color:#1A1E52!important;font-weight:650}
+.op-guide button.op-go,.op-guide button.op-textlink{min-height:38px!important;padding:8px 12px;border-radius:999px!important;background:#1A1E52!important;color:#FFED07!important;border:1px solid #1A1E52!important}
+.op-guide button.op-textlink{display:inline-flex;margin-top:14px;background:#fff!important;color:#1A1E52!important}
+.op-sections,.op-profiles,.op-limits,.op-checks{display:grid;gap:12px}
+.op-sections{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.op-profiles,.op-limits{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.op-checks{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.op-guide button.op-section,.op-profile,.op-limits section,.op-checks section,.op-problems section{background:#fff!important;color:#0A1028!important;border:1px solid #1A1E52!important;border-radius:12px;text-align:left}
+.op-guide button.op-section{padding:14px;min-height:0!important;box-shadow:inset 0 6px 0 #FFED07}
+.op-guide button.op-section strong{display:block;margin-top:8px;color:#1A1E52!important;font-size:18px}
+.op-badge{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:26px;padding:0 8px;border-radius:999px;background:#FFED07!important;color:#1A1E52!important;font-size:12px;font-weight:800}
+.op-profile,.op-limits section,.op-problems section,.op-checks section{padding:14px 14px 12px;border-left:6px solid #FFED07!important}
+.op-profile h3,.op-limits h3,.op-problems h3,.op-checks h3{margin:0 0 8px;color:#1A1E52!important;font-size:18px}
+.op-profile p,.op-limits p,.op-problems p,.op-checks li{margin:0 0 8px;color:#0A1028!important}
+.op-mini{margin-bottom:2px!important;color:#5C6178!important;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+.op-access{font-weight:800;color:#1A1E52!important}
+.op-quiet,.op-foot{color:#5C6178!important}
+.op-path,.op-steps,.op-bullets,.op-checks ul{list-style:none;margin:0;padding:0}
+.op-path{display:grid;gap:10px}
+.op-path li{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:10px;padding:12px;background:#F7F8FC!important;border:1px solid #E2E4EC;border-radius:12px}
+.op-path .op-num{grid-row:1/span 2}
+.op-path strong{color:#1A1E52!important}
+.op-path p{margin:2px 0 0;color:#0A1028!important}
+.op-num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#FFED07!important;color:#1A1E52!important;font-weight:800}
+.op-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.9fr);gap:18px;align-items:start}
+.op-steps li,.op-bullets li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;color:#0A1028!important}
+.op-bullets li:before{content:"";flex:0 0 12px;width:12px;height:12px;margin-top:4px;border-radius:50%;background:#FFED07;border:2px solid #1A1E52}
+.op-guide button.op-shot{position:relative;display:block;width:100%;padding:0!important;border:1px solid #1A1E52!important;border-radius:12px!important;background:#fff!important;box-shadow:8px 8px 0 #FFED07;overflow:hidden;min-height:0!important}
+.op-guide button.op-shot img{display:block;width:100%;height:auto}
+.op-shot-hint{position:absolute;right:8px;bottom:8px;padding:4px 8px;border-radius:999px;background:#1A1E52!important;color:#FFED07!important;font-size:12px;font-weight:800}
+.op-shot-miss{margin:0;color:#5C6178!important}
+.op-note{margin-top:14px;padding:12px 14px;background:#fff!important;border:1px solid #1A1E52;border-left:6px solid #FFED07;border-radius:12px}
+.op-note.is-alert{border-left-color:#1A1E52}
+.op-note b{display:block;margin-bottom:4px;color:#1A1E52!important;font-size:12px;letter-spacing:.6px}
+.op-note p{margin:0;color:#0A1028!important}
+.op-tablewrap{overflow:auto;border:1px solid #E2E4EC;border-radius:12px}
+.op-guide table{width:100%;border-collapse:collapse;background:#fff!important;color:#0A1028!important}
+.op-guide th{background:#FFED07!important;color:#1A1E52!important;text-align:left;padding:8px 10px;font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+.op-guide td{padding:9px 10px;border-top:1px solid #E2E4EC!important;background:#fff!important;color:#0A1028!important}
+.op-guide tr.op-row{cursor:pointer}
+.op-guide tr.op-row:hover td,.op-guide tr.op-row:focus td{background:#F7F8FC!important}
+.op-who{text-align:center;width:88px}
+.op-yes{display:inline-block;width:12px;height:12px;border-radius:50%;background:#FFED07!important;border:2px solid #1A1E52;vertical-align:middle}
+.op-no{color:#C5C8D4!important}
+.op-problems{display:grid;gap:10px}
+.op-checks li{position:relative;padding-left:18px;margin:0 0 8px}
+.op-checks li:before{content:"";position:absolute;left:0;top:4px;width:10px;height:10px;border-radius:2px;background:#FFED07;border:2px solid #1A1E52}
+.op-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #E2E4EC}
+.op-pager span{color:#5C6178!important;font-size:13px;font-weight:700}
+.op-guide .op-pager button{min-height:38px!important;max-width:46%;padding:8px 12px;background:#fff!important;color:#1A1E52!important;border:1px solid #1A1E52!important;border-radius:999px!important}
+.op-guide .op-pager button:disabled{opacity:.4;cursor:default}
+.op-light{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:rgba(10,16,40,.78)}
+.op-light[hidden]{display:none!important}
+.op-light img{max-width:min(1100px,100%);max-height:calc(100vh - 90px);background:#fff;border:3px solid #fff;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.op-light-x{position:absolute;top:16px;right:16px;min-height:38px!important;padding:8px 12px;border-radius:999px!important;background:#FFED07!important;color:#1A1E52!important;border:0!important}
+@media(max-width:860px){
+ .op-body{grid-template-columns:1fr}
+ .op-nav{position:static;max-height:240px}
+ .op-split{grid-template-columns:1fr}
+ .op-top{align-items:flex-start;flex-direction:column}
 }
 </style>
 </body></html>
