@@ -72,6 +72,10 @@ The worker code in this public repository (`worker.js`) parses a service-account
 
 ## Screenshots
 
+Public landing page, captured from GitHub Pages.
+
+![Device Proposer public landing page](docs/screenshots/live-home.webp)
+
 From the store manual, using the demonstration interface:
 
 ![Guided budget question](manual/shots/quiz.webp)
